@@ -1,0 +1,42 @@
+﻿@{
+    ViewBag.Title = "Reportes";
+    var reportes = new (int numero, string titulo, string descripcion, string accion)[]
+    {
+        (1, "Miembros activos", "Clientes con membresía vigente", "MiembrosActivos"),
+        (2, "Miembros vencidos", "Clientes cuya membresía ya expiró", "MiembrosVencidos"),
+        (3, "Membresías vendidas", "Cantidad e ingresos por plan", "MembresiasVendidas"),
+        (4, "Ingresos mensuales", "Total recaudado mes a mes", "IngresosMensuales"),
+        (5, "Rutinas asignadas", "Rutinas entregadas a cada cliente", "RutinasAsignadas"),
+        (6, "Entrenadores más solicitados", "Ranking por asignaciones", "EntrenadoresMasSolicitados"),
+        (7, "Asistencias por día", "Ingresos registrados por fecha", "AsistenciasPorDia"),
+        (8, "Clientes frecuentes", "Clientes con más visitas", "ClientesFrecuentes"),
+        (9, "Historial de pagos", "Todos los pagos registrados", "HistorialPagos"),
+        (10, "Indicador de permanencia", "Días como miembro de cada cliente", "IndicadorPermanencia"),
+        (11, "Membresías por tipo", "Distribución de planes activos", "MembresiasPorTipo"),
+        (12, "Renovaciones realizadas", "Inscripciones marcadas como renovación", "RenovacionesRealizadas"),
+        (13, "Nuevos afiliados", "Clientes registrados en los últimos 90 días", "NuevosAfiliados"),
+        (14, "Horarios más concurridos", "Asistencias agrupadas por hora", "HorariosConcurridos"),
+        (15, "Utilización de equipos", "Uso de cada equipo del gimnasio", "UtilizacionEquipos"),
+    };
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Proyecto #reporte</p>
+    <h1>Centro de <span class="accent">reportes</span></h1>
+    <p>Indicadores clave de gestión del gimnasio: membresías, asistencia, entrenadores, pagos y equipos.</p>
+</div>
+
+<div class="row g-3 report-grid">
+    @foreach (var r in reportes)
+    {
+        <div class="col-md-6 col-lg-4">
+            <a class="module-tile" href="@Url.Action(r.accion, "Reportes")">
+                <div class="d-flex align-items-center mb-1">
+                    <span class="report-number">@r.numero.ToString("00")</span>
+                    <span class="module-title">@r.titulo</span>
+                </div>
+                <p class="module-desc">@r.descripcion</p>
+            </a>
+        </div>
+    }
+</div>

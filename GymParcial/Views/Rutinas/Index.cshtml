@@ -1,0 +1,40 @@
+﻿@model List<GymParcial.Models.Rutina>
+@{
+    ViewBag.Title = "Rutinas";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Gestión</p>
+    <h1>Rutinas de <span class="accent">entrenamiento</span></h1>
+    <p>Catálogo de rutinas disponibles y su entrenador a cargo.</p>
+</div>
+
+<a class="btn btn-gym mb-3" href="@Url.Action("Create")">+ Nueva rutina</a>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Nivel</th>
+                <th>Entrenador</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Nombre</td>
+                    <td>@item.NivelDificultad</td>
+                    <td>@(item.Entrenador != null ? item.Entrenador.NombreCompleto : "Sin asignar")</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-gym" href="@Url.Action("Details", new { id = item.Id })">Ver</a>
+                        <a class="btn btn-sm btn-outline-gym" href="@Url.Action("Edit", new { id = item.Id })">Editar</a>
+                        <a class="btn btn-sm btn-outline-gym" href="@Url.Action("Delete", new { id = item.Id })">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

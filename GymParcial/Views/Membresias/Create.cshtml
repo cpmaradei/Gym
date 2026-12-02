@@ -1,0 +1,44 @@
+﻿@model GymParcial.Models.Membresia
+@{
+    ViewBag.Title = "Nuevo plan de membresía";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Membresías</p>
+    <h1>Nuevo <span class="accent">plan</span></h1>
+</div>
+
+<div class="gym-card p-4" style="max-width:600px;">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Nombre, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Descripcion, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Descripcion, new { @class = "form-control" })
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.DuracionDias, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.DuracionDias, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.DuracionDias, "", new { @class = "text-danger" })
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Precio, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Precio, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Precio, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-check mb-3">
+            @Html.CheckBoxFor(m => m.Activa, new { @class = "form-check-input" })
+            @Html.LabelFor(m => m.Activa, new { @class = "form-check-label" })
+        </div>
+
+        <button type="submit" class="btn btn-gym">Guardar</button>
+        <a class="btn btn-outline-gym" href="@Url.Action("Index")">Cancelar</a>
+    }
+</div>

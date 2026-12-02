@@ -1,0 +1,47 @@
+﻿@model List<GymParcial.Models.Reportes.PagoHistorialVm>
+@{
+    ViewBag.Title = "Historial de pagos";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Reporte 09</p>
+    <h1>Historial de <span class="accent">pagos</span></h1>
+    <p>Todos los pagos registrados en el sistema.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="stat-tile">
+            <div class="stat-label">Total recaudado</div>
+            <div class="stat-value">@(((decimal)ViewBag.TotalRecaudado).ToString("C0"))</div>
+        </div>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th>Monto</th>
+                <th>Método</th>
+                <th>Concepto</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Cliente</td>
+                    <td>@item.Fecha.ToString("dd/MM/yyyy")</td>
+                    <td>@item.Monto.ToString("C0")</td>
+                    <td>@item.MetodoPago</td>
+                    <td>@item.Concepto</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<a class="btn btn-outline-gym" href="@Url.Action("Index")">&larr; Volver a reportes</a>

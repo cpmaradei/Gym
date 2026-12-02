@@ -1,0 +1,41 @@
+﻿@model List<GymParcial.Models.Asistencia>
+@{
+    ViewBag.Title = "Asistencias";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Gestión</p>
+    <h1>Control de <span class="accent">asistencias</span></h1>
+    <p>Últimos ingresos registrados al gimnasio (máximo 200).</p>
+</div>
+
+<a class="btn btn-gym mb-3" href="@Url.Action("Create")">+ Registrar asistencia</a>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th>Entrada</th>
+                <th>Salida</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@(item.Cliente != null ? item.Cliente.NombreCompleto : "")</td>
+                    <td>@item.Fecha.ToString("dd/MM/yyyy")</td>
+                    <td>@item.HoraEntrada.ToString(@"hh\:mm")</td>
+                    <td>@(item.HoraSalida.HasValue ? item.HoraSalida.Value.ToString(@"hh\:mm") : "-")</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-gym" href="@Url.Action("Edit", new { id = item.Id })">Editar</a>
+                        <a class="btn btn-sm btn-outline-gym" href="@Url.Action("Delete", new { id = item.Id })">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

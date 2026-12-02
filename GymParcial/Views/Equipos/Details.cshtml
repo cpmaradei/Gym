@@ -1,0 +1,29 @@
+﻿@model GymParcial.Models.Equipo
+@{
+    ViewBag.Title = "Detalle del equipo";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Equipos</p>
+    <h1>@Model.Nombre</h1>
+    <p>@Model.Categoria &middot; @Model.Estado</p>
+</div>
+
+<h5 class="text-muted-gym text-uppercase mb-2">Historial de uso</h5>
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th>Cliente</th><th>Fecha</th><th>Duración (min)</th></tr></thead>
+        <tbody>
+            @foreach (var u in Model.Usos)
+            {
+                <tr>
+                    <td>@(u.Cliente != null ? u.Cliente.NombreCompleto : "")</td>
+                    <td>@u.Fecha.ToString("dd/MM/yyyy")</td>
+                    <td>@u.DuracionMinutos</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<a class="btn btn-outline-gym" href="@Url.Action("Index")">&larr; Volver</a>

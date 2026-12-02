@@ -1,0 +1,34 @@
+﻿@model List<GymParcial.Models.Reportes.ClienteFrecuenteVm>
+@{
+    ViewBag.Title = "Clientes frecuentes";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Reporte 08</p>
+    <h1>Clientes <span class="accent">frecuentes</span></h1>
+    <p>Los 20 clientes con más visitas registradas al gimnasio.</p>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Visitas</th>
+                <th>Última visita</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Cliente</td>
+                    <td>@item.CantidadVisitas</td>
+                    <td>@(item.UltimaVisita?.ToString("dd/MM/yyyy"))</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<a class="btn btn-outline-gym" href="@Url.Action("Index")">&larr; Volver a reportes</a>

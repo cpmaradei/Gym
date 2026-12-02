@@ -1,0 +1,23 @@
+﻿@model GymParcial.Models.Inscripcion
+@{
+    ViewBag.Title = "Detalle de la inscripción";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Inscripciones</p>
+    <h1>@(Model.Cliente != null ? Model.Cliente.NombreCompleto : "")</h1>
+    <p>Plan: @(Model.Membresia != null ? Model.Membresia.Nombre : "")</p>
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Inicio</dt>
+    <dd class="col-sm-9">@Model.FechaInicio.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-3">Vence</dt>
+    <dd class="col-sm-9">@Model.FechaFin.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-3">Precio</dt>
+    <dd class="col-sm-9">@Model.Precio.ToString("C0")</dd>
+    <dt class="col-sm-3">Es renovación</dt>
+    <dd class="col-sm-9">@(Model.EsRenovacion ? "Sí" : "No")</dd>
+</dl>
+
+<a class="btn btn-outline-gym" href="@Url.Action("Index")">&larr; Volver</a>

@@ -1,0 +1,28 @@
+﻿@model GymParcial.Models.Entrenador
+@{
+    ViewBag.Title = "Detalle del entrenador";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Entrenadores</p>
+    <h1>@Model.NombreCompleto</h1>
+    <p>@Model.Especialidad</p>
+</div>
+
+<h5 class="text-muted-gym text-uppercase mb-2">Rutinas a cargo</h5>
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th>Rutina</th><th>Nivel</th></tr></thead>
+        <tbody>
+            @foreach (var r in Model.Rutinas)
+            {
+                <tr>
+                    <td>@r.Nombre</td>
+                    <td>@r.NivelDificultad</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<a class="btn btn-outline-gym" href="@Url.Action("Index")">&larr; Volver</a>

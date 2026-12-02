@@ -1,0 +1,36 @@
+﻿@model List<GymParcial.Models.Reportes.UtilizacionEquipoVm>
+@{
+    ViewBag.Title = "Utilización de equipos";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Reporte 15</p>
+    <h1>Utilización de <span class="accent">equipos</span></h1>
+    <p>Cantidad de usos y minutos totales registrados por cada equipo.</p>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Equipo</th>
+                <th>Categoría</th>
+                <th>Usos</th>
+                <th>Minutos totales</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Equipo</td>
+                    <td>@item.Categoria</td>
+                    <td>@item.CantidadUsos</td>
+                    <td>@item.MinutosTotales</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<a class="btn btn-outline-gym" href="@Url.Action("Index")">&larr; Volver a reportes</a>

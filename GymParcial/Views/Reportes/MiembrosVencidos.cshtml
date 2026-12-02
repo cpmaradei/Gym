@@ -1,0 +1,45 @@
+﻿@model List<GymParcial.Models.Reportes.MiembroVencidoVm>
+@{
+    ViewBag.Title = "Miembros vencidos";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Reporte 02</p>
+    <h1>Miembros <span class="accent">vencidos</span></h1>
+    <p>Clientes cuya membresía ya expiró y necesitan renovación.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="stat-tile">
+            <div class="stat-label">Total vencidos</div>
+            <div class="stat-value">@ViewBag.Total</div>
+        </div>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Última membresía</th>
+                <th>Venció</th>
+                <th>Días vencido</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Cliente</td>
+                    <td>@item.Membresia</td>
+                    <td>@item.FechaFin.ToString("dd/MM/yyyy")</td>
+                    <td><span class="badge badge-vencido">@item.DiasVencido</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<a class="btn btn-outline-gym" href="@Url.Action("Index")">&larr; Volver a reportes</a>

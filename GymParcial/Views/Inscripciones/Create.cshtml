@@ -1,0 +1,42 @@
+﻿@model GymParcial.Models.Inscripcion
+@{
+    ViewBag.Title = "Nueva inscripción";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Inscripciones</p>
+    <h1>Nueva <span class="accent">inscripción</span></h1>
+    <p>La fecha de vencimiento y el precio se calculan según el plan elegido si se dejan en blanco.</p>
+</div>
+
+<div class="gym-card p-4" style="max-width:600px;">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="mb-3">
+            @Html.Label("ClienteId", "Cliente", new { @class = "form-label" })
+            @Html.DropDownList("ClienteId", (SelectList)ViewBag.ClienteId, new { @class = "form-control" })
+        </div>
+        <div class="mb-3">
+            @Html.Label("MembresiaId", "Membresía", new { @class = "form-label" })
+            @Html.DropDownList("MembresiaId", (SelectList)ViewBag.MembresiaId, new { @class = "form-control" })
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.FechaInicio, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.FechaInicio, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Precio, "Precio (opcional, 0 = usar el del plan)", new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Precio, new { @class = "form-control" })
+        </div>
+        <div class="form-check mb-3">
+            @Html.CheckBoxFor(m => m.EsRenovacion, new { @class = "form-check-input" })
+            @Html.LabelFor(m => m.EsRenovacion, new { @class = "form-check-label" })
+        </div>
+
+        <button type="submit" class="btn btn-gym">Guardar</button>
+        <a class="btn btn-outline-gym" href="@Url.Action("Index")">Cancelar</a>
+    }
+</div>

@@ -1,0 +1,46 @@
+﻿@model List<GymParcial.Models.Inscripcion>
+@{
+    ViewBag.Title = "Inscripciones";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Gestión</p>
+    <h1>Ventas de <span class="accent">membresías</span></h1>
+    <p>Inscripciones y renovaciones registradas para cada cliente.</p>
+</div>
+
+<a class="btn btn-gym mb-3" href="@Url.Action("Create")">+ Nueva inscripción</a>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Membresía</th>
+                <th>Inicio</th>
+                <th>Vence</th>
+                <th>Precio</th>
+                <th>Renovación</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@(item.Cliente != null ? item.Cliente.NombreCompleto : "")</td>
+                    <td>@(item.Membresia != null ? item.Membresia.Nombre : "")</td>
+                    <td>@item.FechaInicio.ToString("dd/MM/yyyy")</td>
+                    <td>@item.FechaFin.ToString("dd/MM/yyyy")</td>
+                    <td>@item.Precio.ToString("C0")</td>
+                    <td>@(item.EsRenovacion ? "Sí" : "No")</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-gym" href="@Url.Action("Details", new { id = item.Id })">Ver</a>
+                        <a class="btn btn-sm btn-outline-gym" href="@Url.Action("Edit", new { id = item.Id })">Editar</a>
+                        <a class="btn btn-sm btn-outline-gym" href="@Url.Action("Delete", new { id = item.Id })">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

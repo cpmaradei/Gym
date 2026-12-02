@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Joe Fitness Gym</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark gym-navbar">
+            <div class="container">
+                <a class="navbar-brand gym-brand" href="@Url.Action("Index", "Home")">JOE<span>FITNESS</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMain">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Clientes")">Clientes</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Membresias")">Membresías</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Rutinas")">Rutinas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Entrenadores")">Entrenadores</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Inscripciones")">Inscripciones</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Asistencias")">Asistencias</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Pagos")">Pagos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Equipos")">Equipos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Reportes")">Reportes</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        @if (TempData["Mensaje"] is string mensaje)
+        {
+            <div class="alert alert-success mt-3 alert-dismissible fade show" role="alert">
+                @mensaje
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] is string error)
+        {
+            <div class="alert alert-danger mt-3 alert-dismissible fade show" role="alert">
+                @error
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+    </div>
+
+    <main class="container pb-5">
+        @RenderBody()
+    </main>
+
+    <footer class="gym-footer">
+        <div class="container d-flex justify-content-between flex-wrap">
+            <span>&copy; @DateTime.Now.Year Joe Fitness Gym &mdash; Sistema de gestión</span>
+            <span>Clientes · Membresías · Rutinas · Reportes</span>
+        </div>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/jqueryval")
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

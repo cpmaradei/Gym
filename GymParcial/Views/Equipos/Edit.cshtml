@@ -1,0 +1,39 @@
+﻿@model GymParcial.Models.Equipo
+@{
+    ViewBag.Title = "Editar equipo";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Equipos</p>
+    <h1>Editar <span class="accent">equipo</span></h1>
+</div>
+
+<div class="gym-card p-4" style="max-width:600px;">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Id)
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Nombre, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Categoria, new { @class = "form-label" })
+            @Html.DropDownListFor(m => m.Categoria, new SelectList(new[] { "Cardio", "Fuerza", "Funcional" }, Model.Categoria), new { @class = "form-control" })
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Estado, new { @class = "form-label" })
+            @Html.DropDownListFor(m => m.Estado, new SelectList(new[] { "Disponible", "Mantenimiento", "Fuera de servicio" }, Model.Estado), new { @class = "form-control" })
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.FechaAdquisicion, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.FechaAdquisicion, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+        </div>
+
+        <button type="submit" class="btn btn-gym">Guardar cambios</button>
+        <a class="btn btn-outline-gym" href="@Url.Action("Index")">Cancelar</a>
+    }
+</div>

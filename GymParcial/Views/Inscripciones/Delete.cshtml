@@ -1,0 +1,29 @@
+﻿@model GymParcial.Models.Inscripcion
+@{
+    ViewBag.Title = "Eliminar inscripción";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Inscripciones</p>
+    <h1>Eliminar <span class="accent">inscripción</span></h1>
+    <p>¿Confirmas que deseas eliminar esta inscripción?</p>
+</div>
+
+<div class="gym-card p-4" style="max-width:600px;">
+    <dl class="row">
+        <dt class="col-sm-4">Cliente</dt>
+        <dd class="col-sm-8">@(Model.Cliente != null ? Model.Cliente.NombreCompleto : "")</dd>
+        <dt class="col-sm-4">Membresía</dt>
+        <dd class="col-sm-8">@(Model.Membresia != null ? Model.Membresia.Nombre : "")</dd>
+        <dt class="col-sm-4">Vigencia</dt>
+        <dd class="col-sm-8">@Model.FechaInicio.ToString("dd/MM/yyyy") - @Model.FechaFin.ToString("dd/MM/yyyy")</dd>
+    </dl>
+
+    @using (Html.BeginForm("Delete", "Inscripciones"))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Id)
+        <button type="submit" class="btn btn-gym">Sí, eliminar</button>
+        <a class="btn btn-outline-gym" href="@Url.Action("Index")">Cancelar</a>
+    }
+</div>

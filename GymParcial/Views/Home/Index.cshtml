@@ -1,0 +1,91 @@
+﻿@{
+    ViewBag.Title = "Inicio";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Panel de control</p>
+    <h1>No pauses, tu <span class="accent">mejor versión</span> te espera</h1>
+    <p>Gestiona clientes, membresías, rutinas y visualiza el desempeño del gimnasio desde un solo lugar.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="stat-tile">
+            <div class="stat-label">Clientes totales</div>
+            <div class="stat-value">@ViewBag.TotalClientes</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-tile">
+            <div class="stat-label">Miembros activos</div>
+            <div class="stat-value">@ViewBag.MiembrosActivos</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-tile">
+            <div class="stat-label">Planes de membresía</div>
+            <div class="stat-value">@ViewBag.MembresiasActivas</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-tile">
+            <div class="stat-label">Ingresos del mes</div>
+            <div class="stat-value">@(((decimal)ViewBag.IngresosMes).ToString("C0"))</div>
+        </div>
+    </div>
+</div>
+
+<h5 class="text-muted-gym text-uppercase mb-3" style="letter-spacing:1px;">Gestión</h5>
+<div class="row g-3 mb-4">
+    <div class="col-md-4 col-lg-3">
+        <a class="module-tile" href="@Url.Action("Index", "Clientes")">
+            <div class="module-title">Clientes</div>
+            <p class="module-desc">Registro y administración de miembros</p>
+        </a>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <a class="module-tile" href="@Url.Action("Index", "Membresias")">
+            <div class="module-title">Membresías</div>
+            <p class="module-desc">Planes, precios y duración</p>
+        </a>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <a class="module-tile" href="@Url.Action("Index", "Rutinas")">
+            <div class="module-title">Rutinas</div>
+            <p class="module-desc">Entrenamientos y niveles</p>
+        </a>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <a class="module-tile" href="@Url.Action("Index", "Entrenadores")">
+            <div class="module-title">Entrenadores</div>
+            <p class="module-desc">Equipo de coaches</p>
+        </a>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <a class="module-tile" href="@Url.Action("Index", "Inscripciones")">
+            <div class="module-title">Inscripciones</div>
+            <p class="module-desc">Ventas de membresías</p>
+        </a>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <a class="module-tile" href="@Url.Action("Index", "Asistencias")">
+            <div class="module-title">Asistencias</div>
+            <p class="module-desc">Control de ingresos diarios</p>
+        </a>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <a class="module-tile" href="@Url.Action("Index", "Pagos")">
+            <div class="module-title">Pagos</div>
+            <p class="module-desc">Historial de cobros</p>
+        </a>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <a class="module-tile" href="@Url.Action("Index", "Equipos")">
+            <div class="module-title">Equipos</div>
+            <p class="module-desc">Inventario y mantenimiento</p>
+        </a>
+    </div>
+</div>
+
+<h5 class="text-muted-gym text-uppercase mb-3" style="letter-spacing:1px;">Reportes</h5>
+<a class="btn btn-gym" href="@Url.Action("Index", "Reportes")">Ver todos los reportes</a>

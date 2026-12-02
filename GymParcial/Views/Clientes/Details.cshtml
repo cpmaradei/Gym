@@ -1,0 +1,59 @@
+﻿@model GymParcial.Models.Cliente
+@{
+    ViewBag.Title = "Detalle del cliente";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Clientes</p>
+    <h1>@Model.NombreCompleto</h1>
+    <p>Documento: @Model.Documento &middot; @(Model.Activo ? "Activo" : "Inactivo")</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="gym-card p-3">
+            <h6 class="text-muted-gym text-uppercase">Datos de contacto</h6>
+            <p class="mb-1">Correo: @Model.Email</p>
+            <p class="mb-1">Teléfono: @Model.Telefono</p>
+            <p class="mb-1">Dirección: @Model.Direccion</p>
+            <p class="mb-0">Fecha de registro: @Model.FechaRegistro.ToString("dd/MM/yyyy")</p>
+        </div>
+    </div>
+</div>
+
+<h5 class="text-muted-gym text-uppercase mb-2">Inscripciones</h5>
+<div class="table-responsive mb-4">
+    <table class="table table-hover">
+        <thead><tr><th>Membresía</th><th>Inicio</th><th>Vence</th><th>Precio</th></tr></thead>
+        <tbody>
+            @foreach (var i in Model.Inscripciones)
+            {
+                <tr>
+                    <td>@(i.Membresia != null ? i.Membresia.Nombre : "")</td>
+                    <td>@i.FechaInicio.ToString("dd/MM/yyyy")</td>
+                    <td>@i.FechaFin.ToString("dd/MM/yyyy")</td>
+                    <td>@i.Precio.ToString("C0")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h5 class="text-muted-gym text-uppercase mb-2">Rutinas asignadas</h5>
+<div class="table-responsive mb-4">
+    <table class="table table-hover">
+        <thead><tr><th>Rutina</th><th>Fecha de asignación</th></tr></thead>
+        <tbody>
+            @foreach (var cr in Model.ClienteRutinas)
+            {
+                <tr>
+                    <td>@(cr.Rutina != null ? cr.Rutina.Nombre : "")</td>
+                    <td>@cr.FechaAsignacion.ToString("dd/MM/yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<a class="btn btn-outline-gym" href="@Url.Action("Index")">&larr; Volver a clientes</a>
+<a class="btn btn-gym" href="@Url.Action("Edit", new { id = Model.Id })">Editar</a>

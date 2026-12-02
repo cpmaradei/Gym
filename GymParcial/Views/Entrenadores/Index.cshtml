@@ -1,0 +1,53 @@
+﻿@model List<GymParcial.Models.Entrenador>
+@{
+    ViewBag.Title = "Entrenadores";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Gestión</p>
+    <h1>Equipo de <span class="accent">entrenadores</span></h1>
+    <p>Coaches disponibles para asignar rutinas a los clientes.</p>
+</div>
+
+<a class="btn btn-gym mb-3" href="@Url.Action("Create")">+ Nuevo entrenador</a>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Especialidad</th>
+                <th>Teléfono</th>
+                <th>Correo</th>
+                <th>Estado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.NombreCompleto</td>
+                    <td>@item.Especialidad</td>
+                    <td>@item.Telefono</td>
+                    <td>@item.Email</td>
+                    <td>
+                        @if (item.Activo)
+                        {
+                            <span class="badge badge-activo">Activo</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-inactivo">Inactivo</span>
+                        }
+                    </td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-gym" href="@Url.Action("Details", new { id = item.Id })">Ver</a>
+                        <a class="btn btn-sm btn-outline-gym" href="@Url.Action("Edit", new { id = item.Id })">Editar</a>
+                        <a class="btn btn-sm btn-outline-gym" href="@Url.Action("Delete", new { id = item.Id })">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

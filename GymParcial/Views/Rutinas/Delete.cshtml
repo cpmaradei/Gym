@@ -1,0 +1,27 @@
+﻿@model GymParcial.Models.Rutina
+@{
+    ViewBag.Title = "Eliminar rutina";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Rutinas</p>
+    <h1>Eliminar <span class="accent">rutina</span></h1>
+    <p>¿Confirmas que deseas eliminar esta rutina?</p>
+</div>
+
+<div class="gym-card p-4" style="max-width:600px;">
+    <dl class="row">
+        <dt class="col-sm-4">Nombre</dt>
+        <dd class="col-sm-8">@Model.Nombre</dd>
+        <dt class="col-sm-4">Entrenador</dt>
+        <dd class="col-sm-8">@(Model.Entrenador != null ? Model.Entrenador.NombreCompleto : "Sin asignar")</dd>
+    </dl>
+
+    @using (Html.BeginForm("Delete", "Rutinas"))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Id)
+        <button type="submit" class="btn btn-gym">Sí, eliminar</button>
+        <a class="btn btn-outline-gym" href="@Url.Action("Index")">Cancelar</a>
+    }
+</div>

@@ -1,0 +1,44 @@
+﻿@model GymParcial.Models.Membresia
+@{
+    ViewBag.Title = "Detalle del plan";
+}
+
+<div class="gym-hero">
+    <p class="gym-eyebrow">Membresías</p>
+    <h1>@Model.Nombre</h1>
+    <p>@Model.Descripcion</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="stat-tile">
+            <div class="stat-label">Duración</div>
+            <div class="stat-value">@Model.DuracionDias d</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-tile">
+            <div class="stat-label">Precio</div>
+            <div class="stat-value">@Model.Precio.ToString("C0")</div>
+        </div>
+    </div>
+</div>
+
+<h5 class="text-muted-gym text-uppercase mb-2">Clientes inscritos</h5>
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th>Cliente</th><th>Inicio</th><th>Vence</th></tr></thead>
+        <tbody>
+            @foreach (var i in Model.Inscripciones)
+            {
+                <tr>
+                    <td>@(i.Cliente != null ? i.Cliente.NombreCompleto : "")</td>
+                    <td>@i.FechaInicio.ToString("dd/MM/yyyy")</td>
+                    <td>@i.FechaFin.ToString("dd/MM/yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<a class="btn btn-outline-gym" href="@Url.Action("Index")">&larr; Volver</a>
